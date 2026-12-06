@@ -11,14 +11,21 @@
 			<key>orderHint</key>
 			<integer>0</integer>
 		</dict>
-		<key>iRecomend.xcscheme</key>
+		<key>iRecomend.xcscheme_^#shared#^_</key>
 		<dict>
 			<key>isShown</key>
-			<false/>
+			<true/>
+			<key>orderHint</key>
+			<integer>0</integer>
 		</dict>
 	</dict>
 	<key>SuppressBuildableAutocreation</key>
 	<dict>
+		<key>0ACA118C3032338600D4E306</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
 		<key>0AF108E92F906CED002FFDD8</key>
 		<dict>
 			<key>primary</key>

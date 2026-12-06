@@ -1,7 +1,5 @@
 import SwiftUI
-#if os(macOS)
 import MusicKit
-#endif
 
 @available(macOS 14.0, *)
 struct PlaylistTracksView: View {
@@ -11,6 +9,8 @@ struct PlaylistTracksView: View {
     @State private var visibleCards: Set<String> = []
     @State private var currentIndex = 0
     @State private var trackToAdd: RecommendedTrack? = nil
+    @State private var chatCountry: MusicCountry?
+    @State private var showChatResults = false
 
     private var currentTrack: RecommendedTrack? {
         guard viewModel.playlistTracks.indices.contains(currentIndex) else { return nil }
@@ -53,6 +53,7 @@ struct PlaylistTracksView: View {
                         VStack(spacing: 0) {
                             cardSlider
                             recommendationsSection
+                            chatSection
                         }
                     }
                 }
@@ -78,6 +79,14 @@ struct PlaylistTracksView: View {
                 #else
                 .frame(minWidth: 380, minHeight: 400)
                 #endif
+        }
+        .navigationDestination(isPresented: $showChatResults) {
+            if let country = chatCountry {
+                CountryGenreResultsView(country: country, viewModel: viewModel)
+            }
+        }
+        .task {
+            await viewModel.loadAvailableCountries()
         }
         .task {
             await viewModel.loadPlaylistTracks(for: playlist)
@@ -200,6 +209,19 @@ struct PlaylistTracksView: View {
         .padding(.horizontal, 24)
     }
     #endif
+
+    // MARK: - Chat
+
+    private var chatSection: some View {
+        TrackChatView(
+            countries: viewModel.availableCountries,
+            isChecking: viewModel.isCheckingCountries,
+            onRetry: { Task { await viewModel.loadAvailableCountries() } }
+        ) { country in
+            chatCountry = country
+            showChatResults = true
+        }
+    }
 
     // MARK: - Genre Recommendations
 
@@ -347,19 +369,26 @@ private struct TrackCard: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             #else
-            AsyncImage(url: track.artworkURL) { phase in
-                switch phase {
-                case .success(let image):
-                    image.resizable().scaledToFill()
-                default:
-                    LinearGradient(
-                        colors: [Theme.cardGradientStart, Theme.cardGradientEnd],
-                        startPoint: .topLeading, endPoint: .bottomTrailing
-                    )
+            if let artwork = track.musicKitArtwork {
+                // Library artwork URLs can't be loaded by AsyncImage; ArtworkImage handles them.
+                ArtworkImage(artwork, width: 500, height: 500)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .clipped()
+            } else {
+                AsyncImage(url: track.artworkURL) { phase in
+                    switch phase {
+                    case .success(let image):
+                        image.resizable().scaledToFill()
+                    default:
+                        LinearGradient(
+                            colors: [Theme.cardGradientStart, Theme.cardGradientEnd],
+                            startPoint: .topLeading, endPoint: .bottomTrailing
+                        )
+                    }
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .clipped()
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .clipped()
             #endif
 
             VStack(spacing: 12) {
@@ -394,7 +423,7 @@ private struct TrackCard: View {
 
 // MARK: - Recommendation Row
 
-private struct RecommendationRow: View {
+struct RecommendationRow: View {
     let track: RecommendedTrack
     let isPlaying: Bool
     let onPlay: () -> Void
@@ -464,7 +493,7 @@ private struct RecommendationRow: View {
 // MARK: - Playlist Picker Sheet
 
 @available(macOS 14.0, *)
-private struct PlaylistPickerView: View {
+struct PlaylistPickerView: View {
     let track: RecommendedTrack
     let currentPlaylistID: String
     @ObservedObject var viewModel: RecommendationViewModel

@@ -15,6 +15,8 @@ final class RecommendationViewModel: ObservableObject {
     @Published var errorMessage: String?
     @Published var musicAccessDenied = false
     @Published var playingTrackID: String?
+    @Published var availableCountries: [MusicCountry] = []
+    @Published var isCheckingCountries = false
 
     private var usedRecommendationIDs: Set<String> = []
     private var usedRecommendationTitles: Set<String> = []
@@ -36,7 +38,12 @@ final class RecommendationViewModel: ObservableObject {
             try await musicService.requestAuthorization()
             musicAccessDenied = false
             playlists = try await musicService.fetchLibraryPlaylists()
-            tracks = try await musicService.fetchRecommendations(from: playlists)
+            if playlists.isEmpty {
+                errorMessage = "No playlists were found in your Apple Music library."
+            } else {
+                // Recommendations are optional here; a failure must not block opening playlists.
+                tracks = (try? await musicService.fetchRecommendations(from: playlists)) ?? []
+            }
         } catch MusicServiceError.notAuthorized {
             musicAccessDenied = true
         } catch {
@@ -71,6 +78,25 @@ final class RecommendationViewModel: ObservableObject {
             errorMessage = error.localizedDescription
         }
         isLoadingTracks = false
+    }
+
+    /// Probes every country once and fills `availableCountries` with those that have local songs.
+    func loadAvailableCountries() async {
+        guard !isCheckingCountries, availableCountries.isEmpty else { return }
+        isCheckingCountries = true
+        await musicService.findAvailableCountries(in: MusicCountry.all) { [weak self] country in
+            await self?.addAvailableCountry(country)
+        }
+        isCheckingCountries = false
+    }
+
+    private func addAvailableCountry(_ country: MusicCountry) {
+        availableCountries.append(country)
+        availableCountries.sort { $0.name < $1.name }
+    }
+
+    func fetchSongs(country: MusicCountry) async throws -> [RecommendedTrack] {
+        try await musicService.fetchSongs(country: country, limit: 10)
     }
 
     func refreshRecommendations(for track: RecommendedTrack) async {

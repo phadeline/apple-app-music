@@ -44,6 +44,8 @@ private struct RawTrackItem: Decodable {
         let genreNames: [String]?
         let previews: [Preview]?
         let artwork: ArtworkData?
+        /// International Standard Recording Code; its first two letters identify the registrant's country.
+        var isrc: String? = nil
 
         struct Preview: Decodable {
             let url: URL?
@@ -66,6 +68,7 @@ private struct RawTrackItem: Decodable {
 
                 struct CatalogAttributes: Decodable {
                     let genreNames: [String]?
+                    let artwork: RawTrackItem.Attributes.ArtworkData?
                 }
             }
         }
@@ -75,10 +78,14 @@ private struct RawTrackItem: Decodable {
 private func makeRecommendedTrack(from item: RawTrackItem) -> RecommendedTrack? {
     guard let attrs = item.attributes, !attrs.name.isEmpty else { return nil }
 
-    let artworkURL: URL? = attrs.artwork?.url.flatMap { template in
+    // Library songs often have no (or an unusable) artwork; fall back to the catalog equivalent.
+    let artworkTemplate = attrs.artwork?.url
+        ?? item.relationships?.catalog?.data?.first?.attributes?.artwork?.url
+    let artworkURL: URL? = artworkTemplate.flatMap { template in
         URL(string: template
             .replacingOccurrences(of: "{w}", with: "500")
-            .replacingOccurrences(of: "{h}", with: "500"))
+            .replacingOccurrences(of: "{h}", with: "500")
+            .replacingOccurrences(of: "{f}", with: "jpg"))
     }
 
     return RecommendedTrack(
@@ -87,7 +94,8 @@ private func makeRecommendedTrack(from item: RawTrackItem) -> RecommendedTrack? 
         artistName: attrs.artistName,
         previewURL: attrs.previews?.first?.url,
         artworkURL: artworkURL,
-        genreNames: attrs.genreNames ?? []
+        genreNames: attrs.genreNames ?? [],
+        isrc: attrs.isrc
     )
 }
 
@@ -103,11 +111,11 @@ actor AppleMusicService {
     }
 
     func fetchLibraryPlaylists(limit: Int = 100) async throws -> [PlaylistModel] {
+        #if os(macOS)
         var request = MusicLibraryRequest<Playlist>()
         request.limit = limit
         let response = try await request.response()
 
-        #if os(macOS)
         // On macOS the MusicKit IDs are local DB IDs that don't work with the HTTP API.
         // Fetch HTTP library IDs and artwork URLs separately and match by name.
         let httpInfos = (try? await fetchLibraryPlaylistHTTPIDs(limit: limit)) ?? [:]
@@ -139,15 +147,23 @@ actor AppleMusicService {
             .sorted { $0.name < $1.name }
         return musicKitPlaylists + httpOnlyPlaylists
         #else
-        return response.items.map { playlist in
-            PlaylistModel(
-                id: playlist.id.rawValue,
-                addToPlaylistID: playlist.id.rawValue,
-                name: playlist.name,
-                artworkURL: playlist.artwork?.url(width: 500, height: 500),
-                genreHints: Self.extractGenreHints(from: playlist.name)
-            )
+        // MusicLibraryRequest reads the on-device media database, which requires the
+        // Music app to be installed. Some iPads have Music deleted, so fall back to the
+        // HTTP library endpoint (goes through Apple's cloud API, no local app needed).
+        var request = MusicLibraryRequest<Playlist>()
+        request.limit = limit
+        if let response = try? await request.response() {
+            return response.items.map { playlist in
+                PlaylistModel(
+                    id: playlist.id.rawValue,
+                    addToPlaylistID: playlist.id.rawValue,
+                    name: playlist.name,
+                    artworkURL: playlist.artwork?.url(width: 500, height: 500),
+                    genreHints: Self.extractGenreHints(from: playlist.name)
+                )
+            }
         }
+        return try await fetchLibraryPlaylistsHTTP(limit: limit)
         #endif
     }
 
@@ -182,6 +198,20 @@ actor AppleMusicService {
         #if os(macOS)
         return try await fetchTracksMacOS(playlistID: playlistID)
         #else
+        do {
+            return try await fetchTracksIOS(playlistID: playlistID)
+        } catch {
+            // The developer/user token occasionally fails to refresh on first use after
+            // launch (see fetchTracksIOS comment below) — one retry after a short delay
+            // resolves it without requiring the user to restart the app.
+            try await Task.sleep(nanoseconds: 1_000_000_000)
+            return try await fetchTracksIOS(playlistID: playlistID)
+        }
+        #endif
+    }
+
+    #if !os(macOS)
+    private func fetchTracksIOS(playlistID: String) async throws -> [RecommendedTrack] {
         // Use the MusicKit typed API as primary — it never requires the HTTP user token
         // or privacy acknowledgement. MusicDataRequest-based endpoints fail with
         // .privacyAcknowledgementRequired until the token refreshes (needs app restart).
@@ -220,7 +250,9 @@ actor AppleMusicService {
                                 artistName: song.artistName,
                                 previewURL: song.previewAssets?.first?.url,
                                 artworkURL: song.artwork?.url(width: 500, height: 500),
-                                genreNames: Self.resolveGenreNames(genreNames)
+                                genreNames: Self.resolveGenreNames(genreNames),
+                                // Library artwork URLs aren't loadable by AsyncImage; render via ArtworkImage.
+                                musicKitArtwork: song.artwork
                             )
                         }
                     }
@@ -239,8 +271,8 @@ actor AppleMusicService {
             return tracks
         }
         return try await fetchTracksFromLibrary(playlistID: playlistID)
-        #endif
     }
+    #endif
 
     #if os(macOS)
     private func fetchTracksMacOS(playlistID: String) async throws -> [RecommendedTrack] {
@@ -328,6 +360,29 @@ actor AppleMusicService {
     #endif
 
     #if !os(macOS)
+    private func fetchLibraryPlaylistsHTTP(limit: Int) async throws -> [PlaylistModel] {
+        guard let url = URL(string: "https://api.music.apple.com/v1/me/library/playlists?limit=\(limit)") else {
+            return []
+        }
+        let response = try await MusicDataRequest(urlRequest: URLRequest(url: url)).response()
+        let decoded = try JSONDecoder().decode(RawLibraryPlaylistsResponse.self, from: response.data)
+        return decoded.data.compactMap { item -> PlaylistModel? in
+            guard let name = item.attributes?.name, !name.isEmpty else { return nil }
+            let artworkURL = item.attributes?.artwork?.url.flatMap { template in
+                URL(string: template
+                    .replacingOccurrences(of: "{w}", with: "500")
+                    .replacingOccurrences(of: "{h}", with: "500"))
+            }
+            return PlaylistModel(
+                id: item.id,
+                addToPlaylistID: item.id,
+                name: name,
+                artworkURL: artworkURL,
+                genreHints: Self.extractGenreHints(from: name)
+            )
+        }
+    }
+
     private func fetchTracksFromCatalog(playlistID: String, countryCode: String) async throws -> [RecommendedTrack] {
         guard let url = URL(string: "https://api.music.apple.com/v1/catalog/\(countryCode)/playlists/\(playlistID)/tracks?limit=100") else {
             return []
@@ -584,6 +639,101 @@ actor AppleMusicService {
         let body: [String: Any] = ["data": [["id": track.id, "type": "songs"]]]
         urlRequest.httpBody = try JSONSerialization.data(withJSONObject: body)
         _ = try await MusicDataRequest(urlRequest: urlRequest).response()
+    }
+
+    /// Returns up to `limit` random songs that originate from the given country (by ISRC prefix).
+    func fetchSongs(country: MusicCountry, limit: Int = 10) async throws -> [RecommendedTrack] {
+        let cached = poolCache[country.storefront] ?? []
+        var pool = await deepLocalSongs(for: country)
+        let known = Set(pool.map { $0.id })
+        pool.append(contentsOf: cached.filter { !known.contains($0.id) })
+        var seenTitles = Set<String>()
+        pool = pool.filter { seenTitles.insert($0.title.lowercased()).inserted }
+        return Array(pool.shuffled().prefix(limit))
+    }
+
+    /// Local songs found by the availability check, keyed by storefront.
+    private var poolCache: [String: [RecommendedTrack]] = [:]
+
+    /// Checks every country in the background (a few at a time) and reports each one that has
+    /// at least one local song as soon as it's found. Skips countries already confirmed.
+    func findAvailableCountries(
+        in countries: [MusicCountry],
+        onFound: @escaping @Sendable (MusicCountry) async -> Void
+    ) async {
+        let concurrency = 6
+        await withTaskGroup(of: Void.self) { group in
+            var iterator = countries.makeIterator()
+            func addNext() -> Bool {
+                guard let country = iterator.next() else { return false }
+                group.addTask {
+                    let songs = await self.lightLocalSongs(for: country)
+                    if !songs.isEmpty { await onFound(country) }
+                }
+                return true
+            }
+            for _ in 0..<concurrency { _ = addNext() }
+            while await group.next() != nil { _ = addNext() }
+        }
+    }
+
+    /// A few searches are enough to tell whether a country has any local songs; results are cached.
+    private func lightLocalSongs(for country: MusicCountry) async -> [RecommendedTrack] {
+        if let cached = poolCache[country.storefront] { return cached }
+        let storefront = country.storefront
+        let terms = [country.name, "\(country.name) music", "\(country.name) pop"]
+        let batches = await withTaskGroup(of: [RecommendedTrack].self) { group in
+            for term in terms {
+                group.addTask { await self.fetchRawFromStorefront(storefront: storefront, term: term, limit: 25, offset: 0) }
+            }
+            var all: [[RecommendedTrack]] = []
+            for await batch in group { all.append(batch) }
+            return all
+        }
+        let songs = Self.localOnly(batches.flatMap { $0 }, country: country)
+        poolCache[storefront] = songs
+        return songs
+    }
+
+    /// ISRC prefixes mostly equal the ISO country code; a few countries use extra registrant codes.
+    private static func localOnly(_ tracks: [RecommendedTrack], country: MusicCountry) -> [RecommendedTrack] {
+        let originCodes: Set<String>
+        switch country.storefront {
+        case "us": originCodes = ["us", "qm", "qz", "qt"]
+        case "gb": originCodes = ["gb", "uk"]
+        default: originCodes = [country.storefront]
+        }
+        var seenTitles = Set<String>()
+        return tracks
+            .filter { originCodes.contains($0.originCountryCode ?? "") }
+            .filter { seenTitles.insert($0.title.lowercased()).inserted }
+    }
+
+    private func deepLocalSongs(for country: MusicCountry) async -> [RecommendedTrack] {
+        // Many results from a storefront are foreign hits that get filtered out below, so a
+        // pool of searches is pooled. A random sample of genre words keeps results varied
+        // between visits; the country name biases results toward local artists.
+        let seeds = ["pop", "hip-hop", "rock", "dance", "folk", "traditional", "jazz", "r&b",
+                     "electronic", "indie", "love", "party", "classic", "new", "latin", "acoustic"]
+        var searches: [(term: String, offset: Int)] = [
+            (country.name, 0), (country.name, 25), (country.name, 50),
+            ("\(country.name) music", 0), ("\(country.name) artists", 0)
+        ]
+        for seed in seeds.shuffled().prefix(6) {
+            searches.append(("\(country.name) \(seed)", Int.random(in: 0...2) * 25))
+        }
+        let storefront = country.storefront
+        let batches = await withTaskGroup(of: (Int, [RecommendedTrack]).self) { group in
+            for (index, search) in searches.enumerated() {
+                group.addTask {
+                    (index, await self.fetchRawFromStorefront(storefront: storefront, term: search.term, limit: 25, offset: search.offset))
+                }
+            }
+            var collected: [(Int, [RecommendedTrack])] = []
+            for await batch in group { collected.append(batch) }
+            return collected
+        }
+        return Self.localOnly(batches.flatMap { $0.1 }, country: country)
     }
 
     private func fetchRawFromStorefront(storefront: String, term: String, limit: Int, offset: Int) async -> [RecommendedTrack] {

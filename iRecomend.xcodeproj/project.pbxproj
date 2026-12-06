@@ -7,8 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0A54A5202F91AA2600926CD2 /* MusicKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A54A51F2F91AA2600926CD2 /* MusicKit.framework */; };
+		0A4C227C309A6D6300DD1761 /* MusicKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A54A51F2F91AA2600926CD2 /* MusicKit.framework */; settings = {ATTRIBUTES = (Required, ); }; };
 		0A54A5792F91C2A700926CD2 /* iRecomendApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A54A5782F91C2A700926CD2 /* iRecomendApp.swift */; };
+		0ACA118E3032338600D4E306 /* iRecomendApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A54A5782F91C2A700926CD2 /* iRecomendApp.swift */; };
+		0ACA11903032338600D4E306 /* MusicKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A54A51F2F91AA2600926CD2 /* MusicKit.framework */; };
 		0AE879812F92D258008E8DFD /* MusicKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A54A51F2F91AA2600926CD2 /* MusicKit.framework */; };
 /* End PBXBuildFile section */
 
@@ -32,21 +34,47 @@
 /* Begin PBXFileReference section */
 		0A54A51F2F91AA2600926CD2 /* MusicKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MusicKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.4.sdk/System/Library/Frameworks/MusicKit.framework; sourceTree = DEVELOPER_DIR; };
 		0A54A5782F91C2A700926CD2 /* iRecomendApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iRecomendApp.swift; sourceTree = "<group>"; };
+		0ACA11953032338600D4E306 /* iRecomend copy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "iRecomend copy.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		0ACA11963032338600D4E306 /* iRecomend copy-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "iRecomend copy-Info.plist"; path = "/Users/phadelineevra/Desktop/IOS1/iRecomend/iRecomend copy-Info.plist"; sourceTree = "<absolute>"; };
 		0AF108EA2F906CED002FFDD8 /* iRecomend.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iRecomend.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0AF108F92F906CF0002FFDD8 /* iRecomendTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iRecomendTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		0AF109032F906CF0002FFDD8 /* iRecomendUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iRecomendUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		0ACA11973037E88300D4E306 /* Exceptions for "iRecomend" folder in "iRecomend copy" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Assets.xcassets,
+				"icons8-music-100.imageset/Contents.json",
+				"icons8-music-100.imageset/icons8-music-note-94.png",
+				Info.plist,
+				Models/MusicChoices.swift,
+				Models/PlaylistModel.swift,
+				Models/RecommendedTrack.swift,
+				PrivacyInfo.xcprivacy,
+				README.md,
+				Services/AppleMusicService.swift,
+				Styling/Modifiers.swift,
+				Styling/Theme.swift,
+				ViewModels/RecommendationViewModel.swift,
+				Views/ContentView.swift,
+				Views/CountryGenreResultsView.swift,
+				Views/Dragtoconnectslider.swift,
+				"Views/icons8-music-note-94.png",
+				Views/PlaylistsView.swift,
+				Views/PlaylistTracksView.swift,
+				Views/TrackChatView.swift,
+			);
+			target = 0ACA118C3032338600D4E306 /* iRecomend copy */;
+		};
 		0AE879832F92D818008E8DFD /* Exceptions for "iRecomend" folder in "iRecomend" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				"icons8-music-100.imageset/Contents.json",
-				"icons8-music-100.imageset/icons8-music-100.png",
 				"icons8-music-100.imageset/icons8-music-note-94.png",
 				Info.plist,
 				README.md,
-				"Views/icons8-music-100.png",
 				"Views/icons8-music-note-94.png",
 			);
 			target = 0AF108E92F906CED002FFDD8 /* iRecomend */;
@@ -58,6 +86,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				0AE879832F92D818008E8DFD /* Exceptions for "iRecomend" folder in "iRecomend" target */,
+				0ACA11973037E88300D4E306 /* Exceptions for "iRecomend" folder in "iRecomend copy" target */,
 			);
 			path = iRecomend;
 			sourceTree = "<group>";
@@ -75,11 +104,19 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		0ACA118F3032338600D4E306 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0ACA11903032338600D4E306 /* MusicKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		0AF108E72F906CED002FFDD8 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0A54A5202F91AA2600926CD2 /* MusicKit.framework in Frameworks */,
+				0A4C227C309A6D6300DD1761 /* MusicKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -118,6 +155,7 @@
 				0A54A51E2F91AA2600926CD2 /* Frameworks */,
 				0AF108EB2F906CED002FFDD8 /* Products */,
 				0A54A5782F91C2A700926CD2 /* iRecomendApp.swift */,
+				0ACA11963032338600D4E306 /* iRecomend copy-Info.plist */,
 			);
 			sourceTree = "<group>";
 		};
@@ -127,6 +165,7 @@
 				0AF108EA2F906CED002FFDD8 /* iRecomend.app */,
 				0AF108F92F906CF0002FFDD8 /* iRecomendTests.xctest */,
 				0AF109032F906CF0002FFDD8 /* iRecomendUITests.xctest */,
+				0ACA11953032338600D4E306 /* iRecomend copy.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -134,6 +173,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		0ACA118C3032338600D4E306 /* iRecomend copy */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0ACA11923032338600D4E306 /* Build configuration list for PBXNativeTarget "iRecomend copy" */;
+			buildPhases = (
+				0ACA118D3032338600D4E306 /* Sources */,
+				0ACA118F3032338600D4E306 /* Frameworks */,
+				0ACA11913032338600D4E306 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				0AF108EC2F906CED002FFDD8 /* iRecomend */,
+			);
+			name = "iRecomend copy";
+			packageProductDependencies = (
+			);
+			productName = iRecomend;
+			productReference = 0ACA11953032338600D4E306 /* iRecomend copy.app */;
+			productType = "com.apple.product-type.application";
+		};
 		0AF108E92F906CED002FFDD8 /* iRecomend */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 0AF1090D2F906CF0002FFDD8 /* Build configuration list for PBXNativeTarget "iRecomend" */;
@@ -210,7 +271,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2640;
-				LastUpgradeCheck = 2640;
+				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					0AF108E92F906CED002FFDD8 = {
 						CreatedOnToolsVersion = 26.4;
@@ -242,11 +303,19 @@
 				0AF108E92F906CED002FFDD8 /* iRecomend */,
 				0AF108F82F906CF0002FFDD8 /* iRecomendTests */,
 				0AF109022F906CF0002FFDD8 /* iRecomendUITests */,
+				0ACA118C3032338600D4E306 /* iRecomend copy */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		0ACA11913032338600D4E306 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		0AE879822F92D817008E8DFD /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -271,6 +340,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		0ACA118D3032338600D4E306 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0ACA118E3032338600D4E306 /* iRecomendApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		0AF108E62F906CED002FFDD8 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -309,6 +386,142 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		0ACA11933032338600D4E306 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon 1";
+				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphoneos*]" = "AppIcon 1";
+				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=macosx*]" = "AppIcon 1";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = P97D3C79H5;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_FILE_ACCESS_MUSIC_FOLDER = readwrite;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = YES;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = YES;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iRecomend copy-Info.plist";
+				INFOPLIST_KEY_NSAppleMusicUsageDescription = "i-recommend uses Apple Music access to load your playlists and generate personalized recommendations.`\ni-recommend uses Apple Music access to load your playlists and generate personalized recommendations.`\ni-recommend uses Apple Music access to load your playlists and generate personalized recommendations.`\ni-recommend uses Apple Music access to load your playlists and generate personalized recommendations";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				"IPHONEOS_DEPLOYMENT_TARGET[sdk=iphoneos*]" = 16.6;
+				"IPHONEOS_DEPLOYMENT_TARGET[sdk=macosx*]" = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.phadeline.iRecomend;
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = com.phadeline.iRecommend;
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]" = com.phadeline.iRecommend;
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=xros*]" = com.phadeline.iRecommend;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 26.4;
+			};
+			name = Debug;
+		};
+		0ACA11943032338600D4E306 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon 1";
+				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=iphoneos*]" = "AppIcon 1";
+				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=macosx*]" = "AppIcon 1";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = P97D3C79H5;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_FILE_ACCESS_MUSIC_FOLDER = readwrite;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = YES;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = YES;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iRecomend copy-Info.plist";
+				INFOPLIST_KEY_NSAppleMusicUsageDescription = "i-recommend uses Apple Music access to load your playlists and generate personalized recommendations.`\ni-recommend uses Apple Music access to load your playlists and generate personalized recommendations.`\ni-recommend uses Apple Music access to load your playlists and generate personalized recommendations.`\ni-recommend uses Apple Music access to load your playlists and generate personalized recommendations";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				"IPHONEOS_DEPLOYMENT_TARGET[sdk=iphoneos*]" = 16.6;
+				"IPHONEOS_DEPLOYMENT_TARGET[sdk=macosx*]" = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.phadeline.iRecomend;
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = com.phadeline.iRecommend;
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]" = com.phadeline.iRecommend;
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=xros*]" = com.phadeline.iRecommend;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 26.4;
+			};
+			name = Release;
+		};
 		0AF1090B2F906CF0002FFDD8 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -343,6 +556,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = P97D3C79H5;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -366,6 +580,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -405,6 +620,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = P97D3C79H5;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -421,6 +637,7 @@
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 			};
 			name = Release;
@@ -435,7 +652,8 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = P97D3C79H5;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_FILE_ACCESS_MUSIC_FOLDER = readwrite;
@@ -454,7 +672,10 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = iRecomend/Info.plist;
-				INFOPLIST_KEY_NSAppleMusicUsageDescription = "i-recommend uses Apple Music access to load your playlists and generate personalized recommendations.`\ni-recommend uses Apple Music access to load your playlists and generate personalized recommendations.`\ni-recommend uses Apple Music access to load your playlists and generate personalized recommendations.`\ni-recommend uses Apple Music access to load your playlists and generate personalized recommendations";
+				INFOPLIST_KEY_CFBundleDisplayName = iRecomend;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_NSAppleMusicUsageDescription = "This app requires access to your music library to recommend songs.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -465,26 +686,27 @@
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
-				"IPHONEOS_DEPLOYMENT_TARGET[sdk=iphoneos*]" = 16.6;
-				"IPHONEOS_DEPLOYMENT_TARGET[sdk=macosx*]" = 16.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				"IPHONEOS_DEPLOYMENT_TARGET[sdk=iphoneos*]" = 17.6;
+				"IPHONEOS_DEPLOYMENT_TARGET[sdk=macosx*]" = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 12.4;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.phadeline.iRecomend;
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = 26.9.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.phadeline.iRecommend;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				XROS_DEPLOYMENT_TARGET = 26.4;
 			};
 			name = Debug;
@@ -497,9 +719,11 @@
 				"ASSETCATALOG_COMPILER_APPICON_NAME[sdk=macosx*]" = "AppIcon 1";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = iRecomend/iRecomendRelease.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = P97D3C79H5;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_FILE_ACCESS_MUSIC_FOLDER = readwrite;
@@ -518,7 +742,10 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = iRecomend/Info.plist;
-				INFOPLIST_KEY_NSAppleMusicUsageDescription = "i-recommend uses Apple Music access to load your playlists and generate personalized recommendations.`\ni-recommend uses Apple Music access to load your playlists and generate personalized recommendations.`\ni-recommend uses Apple Music access to load your playlists and generate personalized recommendations.`\ni-recommend uses Apple Music access to load your playlists and generate personalized recommendations";
+				INFOPLIST_KEY_CFBundleDisplayName = iRecomend;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_NSAppleMusicUsageDescription = "This app requires access to your music library to recommend songs.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -529,26 +756,27 @@
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
-				"IPHONEOS_DEPLOYMENT_TARGET[sdk=iphoneos*]" = 16.6;
-				"IPHONEOS_DEPLOYMENT_TARGET[sdk=macosx*]" = 16.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				"IPHONEOS_DEPLOYMENT_TARGET[sdk=iphoneos*]" = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				"IPHONEOS_DEPLOYMENT_TARGET[sdk=macosx*]" = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MACOSX_DEPLOYMENT_TARGET = 12.4;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.phadeline.iRecomend;
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = 26.9.2;
+				PRODUCT_BUNDLE_IDENTIFIER = com.phadeline.iRecommend;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				XROS_DEPLOYMENT_TARGET = 26.4;
 			};
 			name = Release;
@@ -559,6 +787,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = P97D3C79H5;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
@@ -585,6 +814,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = P97D3C79H5;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
@@ -610,6 +840,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = P97D3C79H5;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
@@ -635,6 +866,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = P97D3C79H5;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
@@ -658,6 +890,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		0ACA11923032338600D4E306 /* Build configuration list for PBXNativeTarget "iRecomend copy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0ACA11933032338600D4E306 /* Debug */,
+				0ACA11943032338600D4E306 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		0AF108E52F906CED002FFDD8 /* Build configuration list for PBXProject "iRecomend" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

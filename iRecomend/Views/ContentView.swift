@@ -46,10 +46,29 @@ struct ContentView: View {
                                     }
                                     .padding(.horizontal)
                                 } else if let errorMessage = viewModel.errorMessage {
-                                    Text(errorMessage)
-                                        .foregroundColor(.red)
-                                        .multilineTextAlignment(.center)
-                                        .padding(.horizontal)
+                                    let isPrivacyError = errorMessage.lowercased().contains("privacy")
+                                    VStack(spacing: 8) {
+                                        Text(isPrivacyError ? "Apple Music privacy terms not accepted." : errorMessage)
+                                            .foregroundColor(.red)
+                                            .multilineTextAlignment(.center)
+                                            .padding(.horizontal)
+                                        if isPrivacyError {
+                                            Text("Open the Music app, sign in, and accept the Apple Music terms, then try again.")
+                                                .font(.system(size: 13))
+                                                .foregroundColor(.secondary)
+                                                .multilineTextAlignment(.center)
+                                                .padding(.horizontal)
+                                            #if os(iOS)
+                                            Button("Open Music App") {
+                                                if let url = URL(string: "music://") {
+                                                    UIApplication.shared.open(url)
+                                                }
+                                            }
+                                            .font(.system(size: 14, weight: .semibold))
+                                            .foregroundColor(Theme.cardGradientStart)
+                                            #endif
+                                        }
+                                    }
                                 }
                             }
                             .frame(maxWidth: .infinity)
@@ -93,20 +112,21 @@ struct ContentView: View {
                     }
                 }
             }) {
-                Text("Connect Apple Music")
+                Text("Connect To Your Playlist")
                     .fontWeight(.semibold)
                     .frame(maxWidth: .infinity)
                     .padding()
-                    .background(Color.white.opacity(sliderFullyDragged ? 0.85 : 0.4))
+                    .background(Color.white.opacity(viewModel.isLoading ? 0.4 : 0.85))
                     .foregroundColor(Theme.cardGradientStart)
                     .cornerRadius(25)
             }
-            .disabled(!sliderFullyDragged || viewModel.isLoading)
+            // The slider is a visual flourish only; the button must always respond to taps.
+            .disabled(viewModel.isLoading)
             .padding(.horizontal, 20)
 
             VStack(spacing: 4) {
-                Text("Drag to the end of the slider to connect")
-                Text("your Apple Music account. Then press Connect.")
+                Text("Press Connect to link your Music")
+                Text("account and load your playlists.")
             }
             .font(.footnote)
             .foregroundColor(.white.opacity(0.9))
