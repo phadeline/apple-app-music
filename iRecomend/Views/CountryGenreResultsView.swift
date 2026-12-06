@@ -7,6 +7,7 @@ struct CountryGenreResultsView: View {
     @ObservedObject var viewModel: RecommendationViewModel
 
     @State private var songs: [RecommendedTrack] = []
+    @State private var seenIDs: Set<String> = []
     @State private var isLoading = true
     @State private var errorMessage: String?
     @State private var trackToAdd: RecommendedTrack?
@@ -40,11 +41,26 @@ struct CountryGenreResultsView: View {
                                 onAdd: { trackToAdd = song }
                             )
                         }
+
+                        Button {
+                            Task { await loadSongs(showSpinner: true) }
+                        } label: {
+                            Label("Show more songs", systemImage: "arrow.clockwise")
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundColor(.white)
+                                .padding(.horizontal, 24)
+                                .padding(.vertical, 12)
+                                .background(Theme.cardGradient)
+                                .clipShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .padding(.top, 8)
                     }
                     .padding(16)
                     .frame(maxWidth: 700)
                     .frame(maxWidth: .infinity)
                 }
+                .refreshable { await loadSongs(showSpinner: false) }
             }
         }
         .navigationTitle(country.label)
@@ -60,14 +76,32 @@ struct CountryGenreResultsView: View {
                 .frame(minWidth: 380, minHeight: 400)
                 #endif
         }
-        .task {
-            do {
-                songs = try await viewModel.fetchSongs(country: country)
-            } catch {
-                errorMessage = error.localizedDescription
+        .toolbar {
+            ToolbarItem(placement: .automatic) {
+                Button {
+                    Task { await loadSongs(showSpinner: true) }
+                } label: {
+                    Label("Refresh", systemImage: "arrow.clockwise")
+                }
+                .disabled(isLoading)
             }
-            isLoading = false
         }
+        .task { await loadSongs(showSpinner: true) }
         .onDisappear { viewModel.stopPreview() }
+    }
+
+    /// Loads 10 songs, skipping ones already shown so each refresh brings new songs.
+    private func loadSongs(showSpinner: Bool) async {
+        if showSpinner { isLoading = true }
+        viewModel.stopPreview()
+        do {
+            let fresh = try await viewModel.fetchSongs(country: country, excludingIDs: seenIDs)
+            songs = fresh
+            seenIDs.formUnion(fresh.map { $0.id })
+            errorMessage = nil
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+        isLoading = false
     }
 }

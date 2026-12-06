@@ -95,8 +95,8 @@ final class RecommendationViewModel: ObservableObject {
         availableCountries.sort { $0.name < $1.name }
     }
 
-    func fetchSongs(country: MusicCountry) async throws -> [RecommendedTrack] {
-        try await musicService.fetchSongs(country: country, limit: 10)
+    func fetchSongs(country: MusicCountry, excludingIDs: Set<String> = []) async throws -> [RecommendedTrack] {
+        try await musicService.fetchSongs(country: country, limit: 10, excludingIDs: excludingIDs)
     }
 
     func refreshRecommendations(for track: RecommendedTrack) async {

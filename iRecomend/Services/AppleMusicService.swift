@@ -642,14 +642,19 @@ actor AppleMusicService {
     }
 
     /// Returns up to `limit` random songs that originate from the given country (by ISRC prefix).
-    func fetchSongs(country: MusicCountry, limit: Int = 10) async throws -> [RecommendedTrack] {
+    /// Songs in `excludingIDs` (already shown) are skipped so refreshing yields new songs; only when
+    /// fewer than `limit` unseen songs remain are previously shown ones reused to fill the list.
+    func fetchSongs(country: MusicCountry, limit: Int = 10, excludingIDs: Set<String> = []) async throws -> [RecommendedTrack] {
         let cached = poolCache[country.storefront] ?? []
         var pool = await deepLocalSongs(for: country)
         let known = Set(pool.map { $0.id })
         pool.append(contentsOf: cached.filter { !known.contains($0.id) })
         var seenTitles = Set<String>()
         pool = pool.filter { seenTitles.insert($0.title.lowercased()).inserted }
-        return Array(pool.shuffled().prefix(limit))
+        let fresh = pool.filter { !excludingIDs.contains($0.id) }.shuffled()
+        if fresh.count >= limit { return Array(fresh.prefix(limit)) }
+        let reused = pool.filter { excludingIDs.contains($0.id) }.shuffled()
+        return Array((fresh + reused).prefix(limit))
     }
 
     /// Local songs found by the availability check, keyed by storefront.

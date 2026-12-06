@@ -51,9 +51,9 @@ struct PlaylistTracksView: View {
                 } else {
                     ScrollView {
                         VStack(spacing: 0) {
+                            countryDropdown
                             cardSlider
                             recommendationsSection
-                            chatSection
                         }
                     }
                 }
@@ -210,10 +210,10 @@ struct PlaylistTracksView: View {
     }
     #endif
 
-    // MARK: - Chat
+    // MARK: - Country Search
 
-    private var chatSection: some View {
-        TrackChatView(
+    private var countryDropdown: some View {
+        CountryDropdown(
             countries: viewModel.availableCountries,
             isChecking: viewModel.isCheckingCountries,
             onRetry: { Task { await viewModel.loadAvailableCountries() } }

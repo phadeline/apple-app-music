@@ -59,12 +59,12 @@
 				Styling/Theme.swift,
 				ViewModels/RecommendationViewModel.swift,
 				Views/ContentView.swift,
+				Views/CountryDropdown.swift,
 				Views/CountryGenreResultsView.swift,
 				Views/Dragtoconnectslider.swift,
 				"Views/icons8-music-note-94.png",
 				Views/PlaylistsView.swift,
 				Views/PlaylistTracksView.swift,
-				Views/TrackChatView.swift,
 			);
 			target = 0ACA118C3032338600D4E306 /* iRecomend copy */;
 		};
